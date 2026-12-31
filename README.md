@@ -52,3 +52,7 @@ run_web.py            本地 Web 服务入口（端口 8765）
 
 - 核心功能只依赖 Python 标准库，离线可跑；作图与读取目录需要 `matplotlib`、`pymupdf`。
 - 路由与规划逻辑不依赖特定教材，替换 `data/kg.json` 即可迁移到其他学科。
+
+## License
+
+[MIT](LICENSE) © 2026 沈屹涵
