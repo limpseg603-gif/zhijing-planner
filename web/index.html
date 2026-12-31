@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智径 · 课程学习路径规划</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-cn">智径</span>
+      <span class="brand-en">ZHIJING<span class="dot">·</span>PATH PLANNER</span>
+    </div>
+    <div class="topbar-meta" id="topMeta">《人工智能》课程知识图谱</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-main">
+      <p class="eyebrow">课程知识点 03 知识表示 · 04 搜索技术</p>
+      <h1>把“想学什么”，<br>解成一条讲得清的学习路径。</h1>
+      <p class="lede">在《人工智能》课程知识图谱上做启发式搜索。先由产生式规则判断能不能规划，再由 A* 在状态空间里找出满足全部先修约束、学时与认知负荷代价最小的学习序列——每一步都给出依据。</p>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><b id="statNodes">49</b><span>知识点</span></div>
+      <div class="hs"><b id="statEdges">58</b><span>先修关系</span></div>
+      <div class="hs"><b>100%</b><span>最优率</span></div>
+      <div class="hs"><b>13.9</b><span>平均扩展节点</span></div>
+    </div>
+  </section>
+
+  <section class="panel graph-panel">
+    <div class="panel-head">
+      <div>
+        <h2 class="panel-title">知识图谱</h2>
+        <p class="panel-sub">节点为先修链层级，箭头由先修指向后继；点击节点选目标或标记已掌握。</p>
+      </div>
+      <div class="graph-tools">
+        <div class="seg" role="group" aria-label="点击模式">
+          <button class="seg-btn is-on" id="modeTarget">选目标</button>
+          <button class="seg-btn" id="modeMastered">标已掌握</button>
+        </div>
+        <button class="ghost-btn" id="btnClearMastered">清空已掌握</button>
+        <button class="ghost-btn" id="btnReplay">重放路径</button>
+      </div>
+    </div>
+    <div class="graph-wrap">
+      <svg id="graph" viewBox="0 0 1120 650" preserveAspectRatio="xMidYMid meet" aria-label="课程知识图谱"></svg>
+      <div class="legend">
+        <span><i class="lg lg-path"></i>必学路径</span>
+        <span><i class="lg lg-mastered"></i>已掌握</span>
+        <span><i class="lg lg-target"></i>目标</span>
+        <span><i class="lg lg-idle"></i>不在闭包</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="work">
+    <aside class="panel control-panel">
+      <div class="panel-head compact">
+        <h2 class="panel-title">规划设置</h2>
+      </div>
+
+      <label class="field">
+        <span class="field-label">目标知识点</span>
+        <select id="selTarget" class="select"></select>
+      </label>
+
+      <div class="field">
+        <span class="field-label">已掌握知识点 <small id="masteredCount"></small></span>
+        <div id="masteredChips" class="chips"></div>
+      </div>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">总预算（学时）</span>
+          <input id="inpBudget" class="input" type="number" min="0" step="1" placeholder="不限">
+        </label>
+        <label class="field">
+          <span class="field-label">每日学时上限</span>
+          <input id="inpDaily" class="input" type="number" min="1" step="1" value="5">
+        </label>
+      </div>
+
+      <button class="primary-btn" id="btnPlan">生成学习路径</button>
+
+      <div class="divider"><span>演示案例</span></div>
+      <div class="presets">
+        <button class="chip-btn" data-preset="t1">T1 正常：卷积神经网络</button>
+        <button class="chip-btn" data-preset="t2">T2 异常：不存在的目标</button>
+        <button class="chip-btn" data-preset="t3">T3 边界：预算不足</button>
+        <button class="chip-btn" data-preset="t4">T4 异常：先修环</button>
+        <button class="chip-btn" data-preset="big">大闭包：第 6 章全部</button>
+      </div>
+    </aside>
+
+    <section class="panel result-panel">
+      <div id="verdict" class="verdict"></div>
+      <div class="stat-row" id="stats"></div>
+      <div class="result-block">
+        <h3 class="block-title">学习序列</h3>
+        <ol id="steps" class="steps"></ol>
+      </div>
+      <div class="result-block" id="daysSec">
+        <h3 class="block-title">按天学习计划</h3>
+        <div id="days" class="days"></div>
+      </div>
+    </section>
+  </section>
+
+  <section class="work two-col">
+    <section class="panel">
+      <div class="panel-head compact">
+        <div>
+          <h2 class="panel-title">推理轨迹</h2>
+          <p class="panel-sub">产生式系统正向推理：规则按优先级匹配，命中即给出结论。</p>
+        </div>
+      </div>
+      <div id="trace" class="trace"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head compact">
+        <div>
+          <h2 class="panel-title">算法对比</h2>
+          <p class="panel-sub">同一实例、同一代价定义下运行；最优以 UCS（Dijkstra）结果为基准。</p>
+        </div>
+      </div>
+      <table class="cmp">
+        <thead>
+          <tr><th>策略</th><th>扩展节点</th><th>代价</th><th>耗时</th><th>最优</th></tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </section>
+  </section>
+
+  <footer class="foot">
+    <span>代价 = 学时 + 0.5×难度上升 + 0.6×章节切换；状态 = (已学集合, 上一知识点)；h = 剩余学时 + 难度下界 + 切换下界。</span>
+    <span>本地离线运行 · Python 标准库 · 无外部依赖</span>
+  </footer>
+</div>
+
+<script src="/assets/gsap.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

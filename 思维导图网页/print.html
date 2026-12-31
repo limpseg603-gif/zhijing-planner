@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>《人工智能》课程思维导图 · 打印版</title>
+<style>
+  @page { size: A4 portrait; margin: 11mm 10mm 9mm 10mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #FFFFFF; color: #1F1A28; }
+  body { font-family: "SimSun", "Songti SC", serif; font-size: 7.6pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .pg { width: 190mm; height: 275mm; page-break-after: always; display: flex; flex-direction: column; overflow: hidden; position: relative; }
+  .pg:last-child { page-break-after: auto; }
+
+  .ph { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.2pt solid #82318E; padding-bottom: 3mm; }
+  .ph-no { display: block; font-family: "SimHei", "Heiti SC", sans-serif; font-size: 9pt; letter-spacing: 1pt; color: #82318E; }
+  .ph h1 { margin: 1mm 0 0 0; font-family: "SimHei", "Heiti SC", sans-serif; font-size: 20pt; font-weight: 700; line-height: 1.2; color: #1B133C; }
+  .ph-intro { margin: 1.6mm 0 0 0; font-size: 8.4pt; line-height: 1.5; color: #4E4868; max-width: 140mm; }
+  .ph-r { text-align: right; white-space: nowrap; }
+  .ph-tag { display: inline-block; font-family: "SimHei", sans-serif; font-size: 7.6pt; color: #8A4A12; border: 0.6pt solid #B8651A; border-radius: 3mm; padding: 0.6mm 2.4mm; }
+  .ph-tag.extra { color: #6F6984; border-color: #B9B2C8; }
+  .ph-meta { display: block; margin-top: 1.4mm; font-size: 8pt; color: #6F6984; }
+
+  .pbody { flex: 1; padding-top: 2.4mm; display: flex; flex-direction: column; gap: 1.6mm; }
+  .psec { border-left: 1.6pt solid #82318E; padding-left: 2.6mm; }
+  .psec-head { display: flex; align-items: baseline; gap: 2mm; margin-bottom: 1.2mm; }
+  .pno { font-family: "Consolas", monospace; font-size: 7.6pt; color: #8A4A12; }
+  .pt { font-family: "SimHei", sans-serif; font-size: 10.2pt; font-weight: 700; color: #1B133C; }
+  .plead { font-size: 7.6pt; color: #6F6984; }
+  .pitems { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2.4mm; row-gap: 1.2mm; }
+  .pitem { border: 0.5pt solid #DDD6E8; border-radius: 1.6mm; padding: 1.1mm 2mm 1.2mm; background: #FDFCFE; }
+  .pit { display: flex; align-items: baseline; gap: 1.4mm; }
+  .pino { font-family: "Consolas", monospace; font-size: 6.9pt; color: #8A4A12; white-space: nowrap; }
+  .piname { font-family: "SimHei", sans-serif; font-size: 8.2pt; font-weight: 700; color: #1B133C; }
+  .pic { margin-top: 0.4mm; font-size: 7.3pt; line-height: 1.45; color: #2E2942; }
+  .pitem.leaf .piname, .pitem.leaf .pino { display: none; }
+  .pitem.leaf { background: #FBF9F4; }
+
+  .pg.tight .pbody { gap: 1.1mm; }
+  .pg.tight .psec-head { margin-bottom: 0.9mm; }
+  .pg.tight .pitem { padding: 0.9mm 1.9mm 1mm; }
+  .pg.tight .pic { font-size: 7.05pt; line-height: 1.4; }
+  .pf { display: flex; justify-content: space-between; border-top: 0.5pt solid #DCD6E2; padding-top: 1.6mm; font-size: 7pt; color: #857F9A; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="data.js"></script>
+<script src="print.js"></script>
+</body>
+</html>

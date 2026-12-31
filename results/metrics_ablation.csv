@@ -1,0 +1,5 @@
+﻿heuristic,avg_expanded,avg_ms,min_expanded,max_expanded
+UCS（h≡0）,29.9,0.0607,7,67
+A*（h=剩余学时）,27.8,0.0396,7,58
+A*（h=学时+难度下界）,24.6,0.0384,7,48
+A*（h=学时+难度+切换下界）,13.9,0.031,7,24

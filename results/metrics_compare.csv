@@ -1,0 +1,6 @@
+﻿algorithm,key,avg_expanded,avg_generated,avg_cost,optimal_rate,avg_ms,legal_rate
+BFS 广度优先,bfs,29.9,35.5,19.729,20.0,0.0624,100.0
+UCS 代价一致(Dijkstra),ucs,29.9,33.2,18.762,100,0.0601,100.0
+贪心最优优先,greedy,8.2,11.3,20.049,2.0,0.017,100.0
+最短难度优先(无搜索),naive,7.2,7.2,19.619,29.0,0.0064,100.0
+A*（w=1）,astar,13.9,19.5,18.762,100,0.0306,100.0

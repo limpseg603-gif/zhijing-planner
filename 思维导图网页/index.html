@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《人工智能》课程思维导图 · 十章一张图</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-cn">课程思维导图</span>
+      <span class="brand-en">AI · KNOWLEDGE MAP</span>
+    </div>
+    <div class="topbar-meta" id="topMeta"></div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-main">
+      <p class="eyebrow">《人工智能》· 教材《人工智能概论》</p>
+      <h1>十章一张图，<br>前八章逐节读。</h1>
+      <p class="lede">把教材十章、五十三节、一百七十条知识点摊开成可点击的思维导图：每条知识点配一句内容提要，前八章是课程已学重点，第九、十章标为拓展，一并保留。点卡片看内容，按 ← → 换章。</p>
+    </div>
+    <div class="hero-side">
+      <div class="hero-stats" id="heroStats"></div>
+      <div class="progress">
+        <div class="progress-top"><span>复习进度</span><b id="progressText">0 / 0</b></div>
+        <div class="progress-bar"><i id="progressBar"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="chapters" id="chapterTabs" aria-label="章节目录"></nav>
+
+  <section class="workspace">
+    <div class="map-panel">
+      <div class="chapter-head">
+        <div class="ch-left">
+          <p class="ch-no" id="chNo"></p>
+          <h2 id="chTitle"></h2>
+          <p class="ch-intro" id="chIntro"></p>
+        </div>
+        <div class="ch-right">
+          <span class="ch-tag" id="chTag"></span>
+          <span class="ch-count" id="chCount"></span>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <input id="search" class="search" type="search" autocomplete="off" placeholder="搜索知识点：如 A*、BP、混淆矩阵、模糊控制">
+          <div class="results" id="searchResults" hidden></div>
+        </div>
+        <div class="tool-hint">点击右侧卡片查看内容 · 已复习条目会自动记在本机</div>
+      </div>
+
+      <div class="map" id="map">
+        <svg class="wires" id="wires" aria-hidden="true"></svg>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+
+    <aside class="detail" id="detail" aria-live="polite"></aside>
+  </section>
+
+  <footer class="foot">
+    <span>思维导图与知识点提要由本人依据教材《人工智能概论》（刘鹏 主编，清华大学出版社，2021）及课堂内容整理总结；关联知识点来自课程知识图谱。</span>
+    <span>纯本地运行 · 无外部依赖</span>
+  </footer>
+</div>
+
+<script src="assets/gsap.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "name": "《人工智能》课程知识图谱",
+    "version": "1.0",
+    "source": "依据教材《人工智能导论》目录结构（第1—10章）与概念依赖关系人工标注",
+    "note": "hours=建议学时(1—4)，difficulty=认知难度(1—5)，prereqs=直接先修知识点。全图为有向无环图(DAG)。",
+    "lambda_jump": 0.5,
+    "lambda_switch": 0.6
+  },
+  "nodes": [
+    {"id": "ai_def", "name": "人工智能定义", "chapter": 1, "section": "1.4", "hours": 2, "difficulty": 1, "prereqs": [], "summary": "AI 的概念解析与共识定义：让机器表现出智能行为。"},
+    {"id": "ai_hist", "name": "AI发展历程", "chapter": 1, "section": "1.1", "hours": 1, "difficulty": 1, "prereqs": ["ai_def"], "summary": "三次浪潮与两度寒冬：符号推理—专家系统—深度学习。"},
+    {"id": "ai_schools", "name": "AI三大学派", "chapter": 1, "section": "1.3", "hours": 2, "difficulty": 2, "prereqs": ["ai_def"], "summary": "符号主义、连接主义、行为主义三条技术路线的分歧与融合。"},
+    {"id": "ai_apps", "name": "AI典型应用", "chapter": 2, "section": "2.1-2.5", "hours": 1, "difficulty": 1, "prereqs": ["ai_def"], "summary": "语音、视觉、语言、生成、决策五类感知与认知应用。"},
+
+    {"id": "speech", "name": "语音识别", "chapter": 2, "section": "2.1", "hours": 2, "difficulty": 2, "prereqs": ["ai_apps"], "summary": "把声学信号转写为文本，声学模型与语言模型协同。"},
+    {"id": "image_cls", "name": "图像分类", "chapter": 2, "section": "2.2.3", "hours": 2, "difficulty": 2, "prereqs": ["ai_apps"], "summary": "为输入图像分配类别标签，是视觉任务的基座。"},
+    {"id": "face_rec", "name": "人脸识别", "chapter": 2, "section": "2.2.1", "hours": 1, "difficulty": 3, "prereqs": ["image_cls"], "summary": "检测—对齐—特征比对的身份确认流程。"},
+    {"id": "qa_system", "name": "问答系统", "chapter": 2, "section": "2.3.2", "hours": 2, "difficulty": 3, "prereqs": ["ai_apps"], "summary": "理解问句、检索知识、组织答案的端到端任务。"},
+    {"id": "image_gen", "name": "图像生成", "chapter": 2, "section": "2.4.1", "hours": 1, "difficulty": 3, "prereqs": ["image_cls"], "summary": "由噪声或条件生成图像的生成式模型。"},
+
+    {"id": "prop_logic", "name": "命题逻辑", "chapter": 3, "section": "3.1.1", "hours": 2, "difficulty": 2, "prereqs": ["ai_schools"], "summary": "命题、联结词、真值表与归结推理。"},
+    {"id": "fol", "name": "一阶谓词逻辑", "chapter": 3, "section": "3.1.2", "hours": 3, "difficulty": 3, "prereqs": ["prop_logic"], "summary": "引入个体、谓词与量词，表达更细致的知识。"},
+    {"id": "prod_sys", "name": "产生式系统", "chapter": 3, "section": "3.1.3", "hours": 2, "difficulty": 2, "prereqs": ["prop_logic"], "summary": "IF-THEN 规则库加推理机的知识表示与推理范式。"},
+    {"id": "sem_net", "name": "语义网络", "chapter": 3, "section": "3.2.5", "hours": 2, "difficulty": 3, "prereqs": ["fol"], "summary": "用节点和有向边表示概念及其关系的图结构。"},
+    {"id": "frame_rep", "name": "框架表示", "chapter": 3, "section": "3.2.4", "hours": 1, "difficulty": 2, "prereqs": ["fol"], "summary": "以“框架—槽—值”组织典型情境知识。"},
+    {"id": "kg", "name": "知识图谱", "chapter": 3, "section": "3.3", "hours": 3, "difficulty": 3, "prereqs": ["sem_net", "prod_sys"], "summary": "实体—关系—属性的规模化知识网络，支持查询与推理。"},
+    {"id": "kg_qa", "name": "知识图谱问答", "chapter": 3, "section": "3.4", "hours": 2, "difficulty": 4, "prereqs": ["kg", "qa_system"], "summary": "把自然语言问题映射为图谱查询并返回答案。"},
+
+    {"id": "state_space", "name": "状态空间表示", "chapter": 4, "section": "4.1.2", "hours": 2, "difficulty": 3, "prereqs": ["ai_def"], "summary": "用(状态,算符,代价)三元组刻画问题求解过程。"},
+    {"id": "bfs", "name": "广度优先搜索", "chapter": 4, "section": "4.2", "hours": 2, "difficulty": 2, "prereqs": ["state_space"], "summary": "按层扩展，保证最短步数，但空间开销大。"},
+    {"id": "dfs", "name": "深度优先搜索", "chapter": 4, "section": "4.3", "hours": 2, "difficulty": 2, "prereqs": ["state_space"], "summary": "一路深入再回溯，省空间但不保证最优。"},
+    {"id": "heuristic", "name": "启发式搜索", "chapter": 4, "section": "4.4", "hours": 3, "difficulty": 3, "prereqs": ["state_space", "bfs"], "summary": "用估价函数 f=g+h 引导扩展方向，含局部与全局寻优。"},
+    {"id": "astar", "name": "A*算法", "chapter": 4, "section": "4.4.3", "hours": 3, "difficulty": 4, "prereqs": ["heuristic", "bfs"], "summary": "h 可采纳时保证最优的全局启发式搜索。"},
+    {"id": "gen_alg", "name": "遗传算法", "chapter": 4, "section": "4.5", "hours": 3, "difficulty": 4, "prereqs": ["heuristic"], "summary": "选择—交叉—变异驱动的群体随机优化。"},
+    {"id": "pso", "name": "粒子群算法", "chapter": 4, "section": "4.6", "hours": 2, "difficulty": 4, "prereqs": ["heuristic"], "summary": "个体极值与群体极值引导的速度—位置更新。"},
+
+    {"id": "ml_model", "name": "机器学习模型", "chapter": 5, "section": "5.1", "hours": 2, "difficulty": 2, "prereqs": ["ai_def"], "summary": "从数据中归纳规律并泛化到新样本的模型。"},
+    {"id": "data_prep", "name": "数据准备", "chapter": 5, "section": "5.2", "hours": 2, "difficulty": 2, "prereqs": ["ml_model"], "summary": "数据集划分、标注与特征处理。"},
+    {"id": "supervised", "name": "有监督学习", "chapter": 5, "section": "5.3.1", "hours": 3, "difficulty": 3, "prereqs": ["ml_model", "data_prep"], "summary": "由带标签样本学习输入到输出的映射。"},
+    {"id": "unsupervised", "name": "无监督学习", "chapter": 5, "section": "5.3.2", "hours": 2, "difficulty": 3, "prereqs": ["ml_model", "data_prep"], "summary": "无标签条件下的聚类、降维与结构发现。"},
+    {"id": "ensemble", "name": "集成学习", "chapter": 5, "section": "5.3.4", "hours": 2, "difficulty": 4, "prereqs": ["supervised"], "summary": "Bagging/Boosting 组合多个弱学习器。"},
+    {"id": "model_eval", "name": "模型评估", "chapter": 5, "section": "5.4", "hours": 2, "difficulty": 3, "prereqs": ["supervised"], "summary": "泛化能力、交叉验证与评价指标。"},
+    {"id": "kfold", "name": "交叉验证", "chapter": 5, "section": "5.4.2", "hours": 1, "difficulty": 3, "prereqs": ["model_eval"], "summary": "K 折划分降低评估的随机性。"},
+    {"id": "confusion", "name": "混淆矩阵", "chapter": 5, "section": "5.4.3", "hours": 1, "difficulty": 3, "prereqs": ["model_eval"], "summary": "真正例/假正例/真反例/假反例构成的评估表。"},
+
+    {"id": "nn_basic", "name": "神经网络基础", "chapter": 6, "section": "6.2.1", "hours": 3, "difficulty": 3, "prereqs": ["ml_model"], "summary": "神经元、激活函数与多层前馈网络结构。"},
+    {"id": "perceptron", "name": "感知机", "chapter": 6, "section": "6.2.2", "hours": 2, "difficulty": 3, "prereqs": ["nn_basic"], "summary": "线性阈值单元与感知机学习算法。"},
+    {"id": "bp", "name": "BP算法", "chapter": 6, "section": "6.2.4", "hours": 3, "difficulty": 4, "prereqs": ["perceptron", "supervised"], "summary": "误差反向传播，按梯度下降更新权重。"},
+    {"id": "dl_framework", "name": "深度学习框架", "chapter": 6, "section": "6.3", "hours": 1, "difficulty": 2, "prereqs": ["nn_basic"], "summary": "TensorFlow/PyTorch 等自动求导与张量计算工具。"},
+    {"id": "cnn", "name": "卷积神经网络", "chapter": 6, "section": "6.4", "hours": 3, "difficulty": 4, "prereqs": ["bp", "image_cls"], "summary": "卷积—池化—全连接，利用局部感受野与权值共享。"},
+    {"id": "rl", "name": "强化学习", "chapter": 6, "section": "6.5", "hours": 3, "difficulty": 4, "prereqs": ["nn_basic"], "summary": "智能体在马尔可夫决策过程中通过回报学习策略。"},
+
+    {"id": "lex", "name": "词法分析", "chapter": 7, "section": "7.1", "hours": 2, "difficulty": 2, "prereqs": ["ai_def"], "summary": "分词、词性标注与命名实体识别。"},
+    {"id": "syntax", "name": "句法分析", "chapter": 7, "section": "7.2", "hours": 2, "difficulty": 3, "prereqs": ["lex"], "summary": "自顶向下、自底向上与概率上下文无关文法。"},
+    {"id": "semantic", "name": "语义分析", "chapter": 7, "section": "7.3", "hours": 2, "difficulty": 3, "prereqs": ["syntax"], "summary": "词义消歧与语义角色标注。"},
+    {"id": "wsd", "name": "词义消歧", "chapter": 7, "section": "7.3.2", "hours": 1, "difficulty": 4, "prereqs": ["semantic"], "summary": "依据上下文确定多义词的具体义项。"},
+
+    {"id": "fuzzy", "name": "模糊控制", "chapter": 8, "section": "8.2", "hours": 3, "difficulty": 4, "prereqs": ["prod_sys"], "summary": "模糊化—模糊推理—清晰化，用语言规则实现控制。"},
+    {"id": "expert_ctrl", "name": "专家控制", "chapter": 8, "section": "8.3", "hours": 2, "difficulty": 3, "prereqs": ["prod_sys"], "summary": "知识库加推理机实现专家级控制决策。"},
+    {"id": "nn_ctrl", "name": "神经网络控制", "chapter": 8, "section": "8.4", "hours": 2, "difficulty": 4, "prereqs": ["nn_basic"], "summary": "用神经网络逼近非线性控制律或被控对象模型。"},
+
+    {"id": "ind_robot", "name": "工业机器人", "chapter": 9, "section": "9.1.2", "hours": 2, "difficulty": 2, "prereqs": ["ai_apps"], "summary": "智能制造中的感知—决策—执行装备。"},
+    {"id": "sensor", "name": "传感技术", "chapter": 9, "section": "9.2.1", "hours": 1, "difficulty": 2, "prereqs": ["ind_robot"], "summary": "机器人获取环境信息的多源传感器与信号处理。"},
+    {"id": "mas", "name": "多智能体系统", "chapter": 9, "section": "9.2.4", "hours": 2, "difficulty": 4, "prereqs": ["ind_robot", "nn_ctrl"], "summary": "多个智能体通过协商与协作完成调控任务。"},
+
+    {"id": "smart_bldg", "name": "智能建筑", "chapter": 10, "section": "10.1.3", "hours": 1, "difficulty": 2, "prereqs": ["ai_apps"], "summary": "集成建筑设备、信息设施与公共安全等智能化系统。"},
+    {"id": "ibms", "name": "楼宇智控系统", "chapter": 10, "section": "10.4.2", "hours": 2, "difficulty": 3, "prereqs": ["smart_bldg", "sensor"], "summary": "对楼宇机电设备进行集中监控与联动管理。"}
+  ]
+}
